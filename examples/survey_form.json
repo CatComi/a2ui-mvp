@@ -1,0 +1,192 @@
+[
+  {
+    "surfaceUpdate": {
+      "surfaceId": "main",
+      "components": [
+        {
+          "id": "root",
+          "component": {
+            "Column": {
+              "children": { "explicitList": ["title", "form-card"] }
+            }
+          }
+        },
+        {
+          "id": "title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "📊 用户满意度调查" },
+              "usageHint": "h1"
+            }
+          }
+        },
+        {
+          "id": "form-card",
+          "component": {
+            "Card": { "child": "form-content" }
+          }
+        },
+        {
+          "id": "form-content",
+          "component": {
+            "Column": {
+              "children": { "explicitList": [
+                "q1-title", "q1-choice",
+                "divider1",
+                "q2-title", "q2-choice",
+                "divider2",
+                "q3-title", "q3-slider",
+                "divider3",
+                "q4-title", "q4-field",
+                "divider4",
+                "submit-btn"
+              ]}
+            }
+          }
+        },
+        {
+          "id": "q1-title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "1. 您对我们的服务满意吗？" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "q1-choice",
+          "component": {
+            "MultipleChoice": {
+              "options": [
+                { "label": { "literalString": "非常满意 ⭐⭐⭐⭐⭐" }, "value": "5" },
+                { "label": { "literalString": "满意 ⭐⭐⭐⭐" }, "value": "4" },
+                { "label": { "literalString": "一般 ⭐⭐⭐" }, "value": "3" },
+                { "label": { "literalString": "不满意 ⭐⭐" }, "value": "2" },
+                { "label": { "literalString": "非常不满意 ⭐" }, "value": "1" }
+              ],
+              "selections": { "path": "/survey/satisfaction" },
+              "maxAllowedSelections": 1
+            }
+          }
+        },
+        {
+          "id": "divider1",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "q2-title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "2. 您最常使用的功能是？（可多选）" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "q2-choice",
+          "component": {
+            "MultipleChoice": {
+              "options": [
+                { "label": { "literalString": "💬 聊天对话" }, "value": "chat" },
+                { "label": { "literalString": "📄 文档处理" }, "value": "document" },
+                { "label": { "literalString": "💻 代码生成" }, "value": "code" },
+                { "label": { "literalString": "🎨 图像生成" }, "value": "image" },
+                { "label": { "literalString": "📊 数据分析" }, "value": "analysis" }
+              ],
+              "selections": { "path": "/survey/features" },
+              "maxAllowedSelections": 5
+            }
+          }
+        },
+        {
+          "id": "divider2",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "q3-title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "3. 请为我们的产品质量打分（1-10）" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "q3-slider",
+          "component": {
+            "Slider": {
+              "value": { "path": "/survey/quality" },
+              "minValue": 1,
+              "maxValue": 10
+            }
+          }
+        },
+        {
+          "id": "divider3",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "q4-title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "4. 您的建议和意见" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "q4-field",
+          "component": {
+            "TextField": {
+              "label": { "literalString": "请输入您的建议..." },
+              "text": { "path": "/survey/feedback" },
+              "textFieldType": "longText"
+            }
+          }
+        },
+        {
+          "id": "divider4",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "submit-btn",
+          "component": {
+            "Button": {
+              "child": "submit-text",
+              "primary": true,
+              "action": { "name": "submit_survey" }
+            }
+          }
+        },
+        {
+          "id": "submit-text",
+          "component": {
+            "Text": { "text": { "literalString": "提交问卷" } }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "main",
+      "contents": [
+        {
+          "key": "survey",
+          "valueMap": [
+            { "key": "satisfaction", "valueString": "" },
+            { "key": "features", "valueMap": [] },
+            { "key": "quality", "valueNumber": 5 },
+            { "key": "feedback", "valueString": "" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "beginRendering": {
+      "surfaceId": "main",
+      "root": "root"
+    }
+  }
+]

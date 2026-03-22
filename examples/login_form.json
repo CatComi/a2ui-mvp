@@ -1,0 +1,132 @@
+[
+  {
+    "surfaceUpdate": {
+      "surfaceId": "main",
+      "components": [
+        {
+          "id": "root",
+          "component": {
+            "Column": {
+              "children": { "explicitList": ["title", "form-card"] }
+            }
+          }
+        },
+        {
+          "id": "title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "🔐 用户登录" },
+              "usageHint": "h1"
+            }
+          }
+        },
+        {
+          "id": "form-card",
+          "component": {
+            "Card": { "child": "form-content" }
+          }
+        },
+        {
+          "id": "form-content",
+          "component": {
+            "Column": {
+              "children": { "explicitList": [
+                "email-field",
+                "password-field",
+                "divider",
+                "remember-row",
+                "submit-btn"
+              ]}
+            }
+          }
+        },
+        {
+          "id": "email-field",
+          "component": {
+            "TextField": {
+              "label": { "literalString": "邮箱地址" },
+              "text": { "path": "/login/email" },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "password-field",
+          "component": {
+            "TextField": {
+              "label": { "literalString": "密码" },
+              "text": { "path": "/login/password" },
+              "textFieldType": "obscured"
+            }
+          }
+        },
+        {
+          "id": "divider",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "remember-row",
+          "component": {
+            "Row": {
+              "children": { "explicitList": ["remember-checkbox", "remember-label"] }
+            }
+          }
+        },
+        {
+          "id": "remember-checkbox",
+          "component": {
+            "CheckBox": {
+              "label": { "literalString": "" },
+              "value": { "path": "/login/remember" }
+            }
+          }
+        },
+        {
+          "id": "remember-label",
+          "component": {
+            "Text": {
+              "text": { "literalString": "记住我" }
+            }
+          }
+        },
+        {
+          "id": "submit-btn",
+          "component": {
+            "Button": {
+              "child": "submit-text",
+              "primary": true,
+              "action": { "name": "login" }
+            }
+          }
+        },
+        {
+          "id": "submit-text",
+          "component": {
+            "Text": { "text": { "literalString": "登录" } }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "main",
+      "contents": [
+        {
+          "key": "login",
+          "valueMap": [
+            { "key": "email", "valueString": "" },
+            { "key": "password", "valueString": "" },
+            { "key": "remember", "valueBoolean": false }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "beginRendering": {
+      "surfaceId": "main",
+      "root": "root"
+    }
+  }
+]

@@ -1,0 +1,309 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary-color: #6b7280;
+  --background: #f9fafb;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --error: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A2UI 组件样式 */
+
+.a2ui-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.a2ui-surface {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+/* Text 组件 */
+.a2ui-text {
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.a2ui-text-h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.a2ui-text-h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.a2ui-text-h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.a2ui-text-h4 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.a2ui-text-body {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.a2ui-text-caption {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Column 组件 */
+.a2ui-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a2ui-column[data-alignment="stretch"] {
+  align-items: stretch;
+}
+
+.a2ui-column[data-alignment="center"] {
+  align-items: center;
+}
+
+.a2ui-column[data-distribution="spaceBetween"] {
+  justify-content: space-between;
+}
+
+/* Row 组件 */
+.a2ui-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+.a2ui-row[data-distribution="spaceBetween"] {
+  justify-content: space-between;
+}
+
+/* Card 组件 */
+.a2ui-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Button 组件 */
+.a2ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.a2ui-button-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.a2ui-button-primary:hover {
+  background: var(--primary-hover);
+}
+
+.a2ui-button-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.a2ui-button-secondary:hover {
+  background: var(--background);
+}
+
+/* TextField 组件 */
+.a2ui-textfield {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a2ui-textfield-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.a2ui-textfield-input {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.a2ui-textfield-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* CheckBox 组件 */
+.a2ui-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.a2ui-checkbox input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Slider 组件 */
+.a2ui-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a2ui-slider input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.a2ui-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+}
+
+/* DateTimeInput 组件 */
+.a2ui-datetime {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a2ui-datetime input {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* MultipleChoice 组件 */
+.a2ui-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a2ui-choice-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.a2ui-choice-option:hover {
+  background: var(--background);
+}
+
+.a2ui-choice-option.selected {
+  border-color: var(--primary-color);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Divider 组件 */
+.a2ui-divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.a2ui-divider[data-axis="vertical"] {
+  width: 1px;
+  height: auto;
+  margin: 0 12px;
+}
+
+/* Image 组件 */
+.a2ui-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .a2ui-container {
+    padding: 16px;
+  }
+  
+  .a2ui-surface {
+    padding: 16px;
+  }
+  
+  .a2ui-text-h1 {
+    font-size: 24px;
+  }
+  
+  .a2ui-text-h2 {
+    font-size: 20px;
+  }
+}

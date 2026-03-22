@@ -1,0 +1,17 @@
+# A2UI MVP Agent Dependencies
+
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+
+# LLM Client
+openai==1.57.0
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.10.0
+
+# Development
+black==24.10.0
+pytest==8.3.0
+pytest-asyncio==0.24.0

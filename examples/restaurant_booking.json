@@ -1,0 +1,221 @@
+[
+  {
+    "surfaceUpdate": {
+      "surfaceId": "main",
+      "components": [
+        {
+          "id": "root",
+          "component": {
+            "Column": {
+              "children": { "explicitList": ["title", "form-card"] }
+            }
+          }
+        },
+        {
+          "id": "title",
+          "component": {
+            "Text": {
+              "text": { "literalString": "🍽️ 餐厅预订" },
+              "usageHint": "h1"
+            }
+          }
+        },
+        {
+          "id": "form-card",
+          "component": {
+            "Card": { "child": "form-content" }
+          }
+        },
+        {
+          "id": "form-content",
+          "component": {
+            "Column": {
+              "children": { "explicitList": [
+                "restaurant-label", "restaurant-choice",
+                "divider1",
+                "date-label", "date-picker",
+                "divider2",
+                "guests-label", "guests-slider",
+                "divider3",
+                "contact-label", "name-field", "phone-field",
+                "divider4",
+                "submit-row"
+              ]}
+            }
+          }
+        },
+        {
+          "id": "restaurant-label",
+          "component": {
+            "Text": {
+              "text": { "literalString": "选择餐厅" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "restaurant-choice",
+          "component": {
+            "MultipleChoice": {
+              "options": [
+                { "label": { "literalString": "川菜馆" }, "value": "sichuan" },
+                { "label": { "literalString": "粤菜轩" }, "value": "cantonese" },
+                { "label": { "literalString": "日本料理" }, "value": "japanese" },
+                { "label": { "literalString": "意大利餐厅" }, "value": "italian" }
+              ],
+              "selections": { "path": "/booking/restaurant" },
+              "maxAllowedSelections": 1
+            }
+          }
+        },
+        {
+          "id": "divider1",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "date-label",
+          "component": {
+            "Text": {
+              "text": { "literalString": "预订日期和时间" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "date-picker",
+          "component": {
+            "DateTimeInput": {
+              "value": { "path": "/booking/datetime" },
+              "enableDate": true,
+              "enableTime": true
+            }
+          }
+        },
+        {
+          "id": "divider2",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "guests-label",
+          "component": {
+            "Text": {
+              "text": { "literalString": "用餐人数" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "guests-slider",
+          "component": {
+            "Slider": {
+              "value": { "path": "/booking/guests" },
+              "minValue": 1,
+              "maxValue": 20
+            }
+          }
+        },
+        {
+          "id": "divider3",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "contact-label",
+          "component": {
+            "Text": {
+              "text": { "literalString": "联系方式" },
+              "usageHint": "h4"
+            }
+          }
+        },
+        {
+          "id": "name-field",
+          "component": {
+            "TextField": {
+              "label": { "literalString": "联系人姓名" },
+              "text": { "path": "/booking/name" },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "phone-field",
+          "component": {
+            "TextField": {
+              "label": { "literalString": "联系电话" },
+              "text": { "path": "/booking/phone" },
+              "textFieldType": "shortText"
+            }
+          }
+        },
+        {
+          "id": "divider4",
+          "component": { "Divider": { "axis": "horizontal" } }
+        },
+        {
+          "id": "submit-row",
+          "component": {
+            "Row": {
+              "children": { "explicitList": ["cancel-btn", "submit-btn"] },
+              "distribution": "spaceBetween"
+            }
+          }
+        },
+        {
+          "id": "cancel-btn",
+          "component": {
+            "Button": {
+              "child": "cancel-text",
+              "primary": false,
+              "action": { "name": "cancel_booking" }
+            }
+          }
+        },
+        {
+          "id": "cancel-text",
+          "component": {
+            "Text": { "text": { "literalString": "取消" } }
+          }
+        },
+        {
+          "id": "submit-btn",
+          "component": {
+            "Button": {
+              "child": "submit-text",
+              "primary": true,
+              "action": { "name": "submit_booking" }
+            }
+          }
+        },
+        {
+          "id": "submit-text",
+          "component": {
+            "Text": { "text": { "literalString": "确认预订" } }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "main",
+      "contents": [
+        {
+          "key": "booking",
+          "valueMap": [
+            { "key": "restaurant", "valueString": "" },
+            { "key": "datetime", "valueString": "" },
+            { "key": "guests", "valueNumber": 2 },
+            { "key": "name", "valueString": "" },
+            { "key": "phone", "valueString": "" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "beginRendering": {
+      "surfaceId": "main",
+      "root": "root"
+    }
+  }
+]
